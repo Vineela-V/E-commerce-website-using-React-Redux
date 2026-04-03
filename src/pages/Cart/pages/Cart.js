@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import CartProductCard from "../../../componets/CardProducts";
+import CartProductCard from "../../../components/CardProducts";
 
 export default class Cart extends Component {
   constructor() {
@@ -82,7 +82,7 @@ export default class Cart extends Component {
               />
             ))
           ) : (
-            <p style={{fontSize:"1.5rem",text:"gray"}}>Your cart is empty</p>
+            <p style={{ fontSize: "1.5rem", text: "gray" }}>Your cart is empty</p>
           )}
         </div>
 

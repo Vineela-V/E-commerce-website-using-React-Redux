@@ -1,4 +1,4 @@
-import { connect } from "react-redux";
+/*import { connect } from "react-redux";
 import Product from "../pages/Product";
 import { fetchProductsAction } from "../actions/productAction";
 import { addToCartAction } from "../../Cart/actions/cartAction";
@@ -13,4 +13,25 @@ const mapDispatchToProps = (dispatch) => ({
   addToCart: (productData) => dispatch(addToCartAction(productData)),
 });
 
+export default connect(mapStateToProps, mapDispatchToProps)(Product);
+*/
+
+import { connect } from "react-redux";
+import Product from "../pages/Product";
+import { fetchProductsAction } from "../actions/productAction";
+import { addToCartAction } from "../../Cart/actions/cartAction";
+
+// ✅ Get data from Redux store
+const mapStateToProps = (state) => ({
+  productReducer: state.productReducer,
+  cartReducer: state.cartReducer,
+});
+
+// ✅ Dispatch actions
+const mapDispatchToProps = (dispatch) => ({
+  fetchProducts: () => dispatch(fetchProductsAction()),
+  addToCart: (productData) => dispatch(addToCartAction(productData)),
+});
+
+// ✅ Connect component
 export default connect(mapStateToProps, mapDispatchToProps)(Product);
